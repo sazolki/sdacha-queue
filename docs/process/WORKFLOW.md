@@ -21,6 +21,7 @@ on its own.
    `issue-triage` adds labels, checks whether "Given/When/Then" is present and whether the §N.M
    references exist, and adds AI questions to the author (the answer must match a JSON schema).
    Human: the author answers, the owner removes `needs-*` and takes the task into work.
+   **Readiness gate before specification.** Before the developer or agent creates `openspec/changes/<id>/`, confirm that every new product rule is supported by the active regulation or an approved owner decision. The agent must stop and ask the product owner about any uncovered or ambiguous behavior; it must not infer the answer from a similar feature. Record the answer as an owner decision before proceeding. Check `docs/process/FEATURE-READINESS.md`, including roles, permissions, state transitions, effects on existing records, errors, API/UI mapping, and acceptance tests. An unchecked P0 item blocks specification work.
 2. **Specification.** The developer with an agent writes `openspec/changes/<id>/` — proposal, tasks
    and a spec delta. Machine: `openspec validate --strict`, `check_refs`. The reviewer approves it
    in the PR.
