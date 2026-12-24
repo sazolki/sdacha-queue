@@ -66,6 +66,14 @@ pick one yourself — stop and describe the discrepancy in the issue or PR.
   given in the issue text.
 - No secrets or API keys in code, logs or prompts.
 
+## New or changed product behaviour
+
+- Before creating an OpenSpec change, verify that every new business rule is covered by a clause in the active regulation or an approved owner decision (`docs/product/owner-decisions.md`).
+- If a requirement is not covered, or if its meaning is ambiguous, stop. Do not invent a default, reuse a superficially similar state, or proceed to API/code design. List the unanswered questions in the issue and request an explicit product-owner decision.
+- Record approved answers as owner decisions before continuing. An issue description may define the scope of a practice/homework task, but it does not authorize the agent to resolve product questions that the task leaves open.
+- For stateful features, check actors and permissions, state names, allowed transitions, effects on existing records, visibility of reasons, reopening/restoration, and error behavior.
+- Before implementation, check `docs/process/FEATURE-READINESS.md`. Every observable API state must have a corresponding design state-map entry and acceptance/test scenario.
+
 ## Don't
 
 - Edit the reglament to make tests pass. Exception: an issue that carries an approved clause text.
